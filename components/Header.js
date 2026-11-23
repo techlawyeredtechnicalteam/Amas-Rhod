@@ -11,7 +11,6 @@ export default function Header() {
     { name: "Our Team", href: "/our-team" },
     { name: "Practice Areas", href: "/focus-areas" },
     { name: "Blog", href: "/blog" },
-    { name: "Publications", href: "/publications" },
     { name: "Contact", href: "/contact" },
     { name: "Book Appointment", href: "https://calendly.com/amasandrhodlaw-info/new-meeting",target:"_blank" }
   ];

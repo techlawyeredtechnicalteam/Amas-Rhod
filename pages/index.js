@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { StarIcon } from "@heroicons/react/24/solid";
 import { testimonials } from "../src/data/testimonial";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { X } from "lucide-react";
 import { getStaticProps } from "../src/services/BlogStaticProps";
 // import TwitterFeed from "../components/TwitterFeed";
 import latestWebinarFlyer from "../public/latest_webinar_flyer.jpg";
@@ -47,6 +48,14 @@ const pastWebinars = [
 export default function Home({ posts }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentWebinarIndex, setCurrentWebinarIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const publicationImages = [
+    { src: "/publications/journal-cover.jpg", alt: "Emerging Frontiers in Contemporary Law – Lagos Bar 2026 Journal cover" },
+    { src: "/publications/authors-page.jpg", alt: "Authors page – Nancy C. Muojekwu and Temilorun F. Komolafe" },
+    { src: "/publications/article-abstract.jpg", alt: "Goodwill vs. Registration article abstract" },
+    { src: "/publications/journal-inner-cover.jpg", alt: "Emerging Frontiers in Contemporary Law – inner journal cover" },
+  ];
 
   // Auto testimonials every 5 seconds
   useEffect(() => {
@@ -188,6 +197,124 @@ export default function Home({ posts }) {
 
           {/* Blog */}
           <BlogPostGrid posts={posts} showAll={false} maxPosts={3} />
+
+          {/* Publications */}
+          <section className="py-24 px-6 bg-gray-50">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12">
+                <h2 className="text-4xl font-garamond md:text-5xl font-bold mb-6 text-blue-950">
+                  Publications
+                </h2>
+                <p className="text-lg text-gray-700">
+                  Scholarly articles and legal commentary authored by our attorneys.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-lg shadow-md overflow-hidden">
+                <div className="p-8 md:p-10 space-y-6">
+                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-800">
+                    Published Article
+                  </p>
+                  <h3 className="text-2xl md:text-3xl font-garamond font-bold text-blue-950 leading-snug">
+                    Goodwill vs. Registration: Who Owns a Brand Identity Under Nigerian Trademark Law?
+                  </h3>
+                  <p className="text-sm text-gray-500 border-l-4 border-blue-200 pl-4">
+                    Emerging Frontiers in Contemporary Law &nbsp;|&nbsp; Lagos Bar 2026 Journal &amp; Legal Series &nbsp;|&nbsp; Nigerian Bar Association, Lagos Branch
+                  </p>
+
+                  <div>
+                    <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2">Written by</p>
+                    <div className="flex flex-wrap gap-3">
+                      <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-2">
+                        <p className="font-semibold text-blue-950 text-sm">Nancy C. Muojekwu, Esq.</p>
+                      </div>
+                      <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-2">
+                        <p className="font-semibold text-blue-950 text-sm">Temilorun F. Komolafe, Esq.</p>
+                        <p className="text-xs text-gray-500">LL.M, ACIARB, MIMA (Cert) (UK)</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-gray-700 leading-relaxed text-justify">
+                    This article explores the tension between goodwill and trademark registration in determining ownership of brand identity under Nigerian law. While many entrepreneurs assume that long-standing use or incorporation with the Corporate Affairs Commission secures their rights, the statutory framework under the Trade Marks Act establishes registration as the decisive factor. The article concludes that goodwill sustains recognition and customer loyalty, but registration guarantees legal control — urging entrepreneurs to treat trademark registration as a compliance priority.
+                  </p>
+
+                  <div>
+                    <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-4">Publication Preview</p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      {publicationImages.map((img, index) => (
+                        <button
+                          key={img.src}
+                          type="button"
+                          onClick={() => setLightboxIndex(index)}
+                          className="group relative rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 aspect-[3/4] bg-gray-100"
+                          aria-label={`View image ${index + 1}`}
+                        >
+                          <Image
+                            src={img.src}
+                            alt={img.alt}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            sizes="(max-width: 768px) 50vw, 25vw"
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors" />
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-xs text-gray-400 text-center">Click any image to view in full</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Publication Lightbox */}
+          {lightboxIndex !== null && (
+            <div
+              className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+              onClick={() => setLightboxIndex(null)}
+              role="dialog"
+              aria-modal="true"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                className="absolute top-4 right-4 text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors z-10"
+                aria-label="Close"
+              >
+                <X className="w-6 h-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setLightboxIndex((prev) => (prev - 1 + publicationImages.length) % publicationImages.length); }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-10"
+                aria-label="Previous"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <div className="relative max-w-2xl w-full" onClick={(e) => e.stopPropagation()}>
+                <Image
+                  src={publicationImages[lightboxIndex].src}
+                  alt={publicationImages[lightboxIndex].alt}
+                  width={800}
+                  height={1067}
+                  className="object-contain w-full max-h-[85vh] rounded-lg"
+                  priority
+                />
+                <p className="text-white/70 text-center text-sm mt-3">
+                  {lightboxIndex + 1} / {publicationImages.length}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setLightboxIndex((prev) => (prev + 1) % publicationImages.length); }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-10"
+                aria-label="Next"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          )}
 
           <GalleryMarquee />
 
