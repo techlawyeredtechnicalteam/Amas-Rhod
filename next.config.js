@@ -9,6 +9,11 @@ const nextConfig = {
         destination: "/our-team",
         permanent: true,
       },
+      {
+        source: "/publication",
+        destination: "/publications",
+        permanent: true,
+      },
     ];
   },
   images: {

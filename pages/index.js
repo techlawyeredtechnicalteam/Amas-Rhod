@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 // import BlogList from "./BlogList";
 import Layout from "../components/Layout";
 import { useEffect, useState } from "react";
@@ -264,6 +265,15 @@ export default function Home({ posts }) {
                     <p className="mt-3 text-xs text-gray-400 text-center">Click any image to view in full</p>
                   </div>
                 </div>
+              </div>
+
+              <div className="mt-10 text-center">
+                <Link
+                  href="/publications"
+                  className="inline-flex items-center rounded-md bg-blue-950 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-900"
+                >
+                  View all publications
+                </Link>
               </div>
             </div>
           </section>
