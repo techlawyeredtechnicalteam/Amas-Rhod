@@ -25,11 +25,43 @@ const components = {
     h2: ({ children }) => (
       <h2 className="text-2xl font-semibold my-4">{children}</h2>
     ),
+    h3: ({ children }) => (
+      <h3 className="text-xl font-semibold mt-6 mb-3">{children}</h3>
+    ),
+    h4: ({ children }) => (
+      <h4 className="text-lg font-semibold mt-5 mb-2">{children}</h4>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="my-4 border-l-4 border-gray-300 pl-4 italic text-gray-700">
+        {children}
+      </blockquote>
+    ),
     normal: ({ children }) => (
       <p className="my-2 text-gray-700 leading-relaxed">{children}</p>
     )
   },
+  list: {
+    bullet: ({ children }) => (
+      <ul className="my-3 list-disc pl-6 text-gray-700">{children}</ul>
+    ),
+    number: ({ children }) => (
+      <ol className="my-3 list-decimal pl-6 text-gray-700 break-words">
+        {children}
+      </ol>
+    )
+  },
+  listItem: {
+    bullet: ({ children }) => (
+      <li className="my-1 leading-relaxed">{children}</li>
+    ),
+    number: ({ children }) => (
+      <li className="my-1 leading-relaxed">{children}</li>
+    )
+  },
   marks: {
+    sup: ({ children }) => (
+      <sup className="text-xs ml-px">{children}</sup>
+    ),
     strong: ({ children }) => (
       <strong className="font-semibold">{children}</strong>
     ),
